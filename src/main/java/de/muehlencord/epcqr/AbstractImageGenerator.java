@@ -20,10 +20,9 @@ package de.muehlencord.epcqr;
 import com.google.zxing.EncodeHintType;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import de.muehlencord.epcqr.model.ImageFormat;
-import lombok.Getter;
-
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
+import lombok.Getter;
 
 /**
  * abstract image generator with some default implementations.
@@ -40,7 +39,7 @@ public abstract class AbstractImageGenerator implements QrCodeGenerator<String>{
   /**
    * the encoding hints to be used when rendering the QR code.
    */
-  protected final Map<EncodeHintType, ErrorCorrectionLevel> hints = new HashMap<>();
+  protected final Map<EncodeHintType, ErrorCorrectionLevel> hints = new EnumMap<>(EncodeHintType.class);
 
   /**
    * the width of the image to be generated.  Defaults to 300 pixel.
@@ -67,7 +66,7 @@ public abstract class AbstractImageGenerator implements QrCodeGenerator<String>{
    * @return depends on the implementation of the image generator.
    * @throws EpcException if the QR code cannot be rendered.
    */
-  abstract protected String createQR(String data, Map<EncodeHintType, ErrorCorrectionLevel> hints) throws EpcException;
+  protected abstract String createQR(String data, Map<EncodeHintType, ErrorCorrectionLevel> hints) throws EpcException;
 
 
   /**

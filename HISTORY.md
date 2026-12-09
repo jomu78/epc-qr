@@ -1,9 +1,10 @@
 epc-qr history
 ==============
 
-## 1.1.3 (2025-xx-xx)
+## 1.1.4 (2026-12-09)
 
 * make EpcBuilder withNote null-save
+* support JDK 25 as build JDK
 
 ## 1.1.3 (2025-07-22)
 

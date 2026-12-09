@@ -57,7 +57,7 @@ public enum ImageFormat {
    */
   JPG("jpg");
 
-  private String name;
+  private final String name;
 
   ImageFormat(String name) {
     this.name = name;
